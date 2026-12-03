@@ -11,7 +11,6 @@ export default function InfoPage() {
   const [on, setOn] = useState(false);
   const router = useRouter();
 
-  console.log(userInfo)
   useEffect(() => {
     // Obter informações do localStorage ou da API
     const token = localStorage.getItem('token');
@@ -65,16 +64,16 @@ export default function InfoPage() {
                   <dd className="mt-1 text-sm text-gray-900">{userInfo.email}</dd>
                 </div>
                 <div>
-                  <dt className="text-sm font-medium text-gray-500">Presentes com Chocolate</dt>
-                  <dd className="mt-1 text-sm text-gray-900">{userInfo.preference.likesChocolate}</dd>
+                  <dt className="text-sm font-medium text-gray-500">Chocolate que gosta</dt>
+                  <dd className="mt-1 text-sm text-gray-900">{userInfo.preference ? userInfo.preference.likesChocolate || '-' : '-'}</dd>
                 </div>
                 <div>
-                  <dt className="text-sm font-medium text-gray-500">Presentes sem Chocolate</dt>
-                  <dd className="mt-1 text-sm text-gray-900">{userInfo.preference.likesNoChocolate}</dd>
+                  <dt className="text-sm font-medium text-gray-500">Chocolate que não gosta</dt>
+                  <dd className="mt-1 text-sm text-gray-900">{userInfo.preference ? userInfo.preference.likesNoChocolate || '-' : '-'}</dd>
                 </div>
                 <div>
-                  <dt className="text-sm font-medium text-gray-500">Notas</dt>
-                  <dd className="mt-1 text-sm text-gray-900">{userInfo.preference.notes}</dd>
+                  <dt className="text-sm font-medium text-gray-500">`Observações (exemplo: alergias, informações adicionais)`</dt>
+                  <dd className="mt-1 text-sm text-gray-900">{userInfo.preference ? userInfo.preference.notes || '-' : '-'}</dd>
                 </div>
               </dl>
             ) : (
@@ -85,16 +84,50 @@ export default function InfoPage() {
 
         {
           userInfo && (
-            <div className="mt-6 bg-white shadow rounded-lg px-4 py-5 sm:px-6">
-              <div>
-                <dt className="text-sm font-medium text-gray-500">Amigo Chocolate</dt>
-                <dd className="mt-1 text-sm text-gray-900">
-                  {userInfo.gaveTo === null && userInfo.receivedBy === null
-                    ? 'Aguardando Sorteio'
-                    : userInfo.gaveTo || userInfo.receivedBy || 'Sem informação'}
-                </dd>
-              </div>
-            </div>
+            <div className="mt-6 bg-white shadow rounded-lg overflow-hidden">
+    <div className="px-4 py-4 sm:px-6 border-b border-gray-200 bg-gray-50">
+      <h2 className="text-lg font-semibold text-gray-900">Amigo Chocolate</h2>
+      <p className="text-sm text-gray-500">Informações da pessoa que você tirou</p>
+    </div>
+
+    <div className="px-4 py-5 sm:px-6">
+      {userInfo.gaveTo ? (
+        <dl className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6">
+          <div>
+            <dt className="text-sm font-medium text-gray-500">Nome</dt>
+            <dd className="mt-1 text-sm text-gray-900">{userInfo.gaveTo?.receiver?.name || '-'}</dd>
+          </div>
+
+          <div>
+            <dt className="text-sm font-medium text-gray-500">Chocolate que gosta</dt>
+            <dd className="mt-1 text-sm text-gray-900">
+              {userInfo.gaveTo?.receiver?.preference?.likesChocolate || '-'}
+            </dd>
+          </div>
+
+          <div>
+            <dt className="text-sm font-medium text-gray-500">Chocolate que não gosta</dt>
+            <dd className="mt-1 text-sm text-gray-900">
+              {userInfo.gaveTo?.receiver?.preference?.likesNoChocolate || '-'}
+            </dd>
+          </div>
+
+          <div className="sm:col-span-2">
+            <dt className="text-sm font-medium text-gray-500">
+              Observações (ex.: alergias, informações adicionais)
+            </dt>
+            <dd className="mt-1 text-sm text-gray-900">
+              {userInfo.gaveTo?.receiver?.preference?.notes || '-'}
+            </dd>
+          </div>
+        </dl>
+      ) : (
+        <div className="rounded-md border border-yellow-200 bg-yellow-50 px-4 py-3 text-sm text-yellow-800">
+          Aguardando sorteio
+        </div>
+      )}
+    </div>
+  </div>
           )
         }
         <div className="mt-8">

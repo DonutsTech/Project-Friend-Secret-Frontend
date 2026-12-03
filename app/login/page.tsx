@@ -21,7 +21,7 @@ export default function LoginPage() {
       // Armazenar token se necessário
       localStorage.setItem('token', response.token);
 
-      if (response.user.role === 'admin') {
+      if (response.user.role === 'ADMIN') {
         router.push('/admin');
       } else {
         router.push('/info');
@@ -69,6 +69,7 @@ export default function LoginPage() {
               />
             </div>
           </div>
+          <p className="text-sm text-gray-600">Senha: Mocidade2026</p>
 
           <button
             type="submit"
@@ -79,7 +80,7 @@ export default function LoginPage() {
           </button>
 
           <p className="text-center text-sm text-gray-600">
-            Não tem conta?{' '}
+            Não tem registro?{' '}
             <a href="/register" className="font-medium text-blue-600 hover:text-blue-500">
               Registre-se
             </a>

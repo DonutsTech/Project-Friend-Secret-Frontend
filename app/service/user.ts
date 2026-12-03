@@ -43,3 +43,17 @@ export async function me(token: string) {
     throw erro;
   }
 }
+
+export async function deleteUser(id: string, token: string) {
+  try {
+    const { data } = await api.delete(`/users/${id}`, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+    return data;
+  } catch (error) {
+    const erro = error as ErrorMessage;
+    throw erro;
+  }
+}

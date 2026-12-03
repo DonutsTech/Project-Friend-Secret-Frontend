@@ -11,6 +11,28 @@ export interface User {
     notes: string;
     userId: string; 
   }
-  receivedBy: string | null;
-  gaveTo: string | null;
+  receivedBy: null | {
+    createdAt: string;
+    receiverId: string;
+    id: string;
+    giverId: string;
+  };
+  gaveTo: null | {
+    createdAt: string;
+    receiverId: string;
+    id: string;
+    giverId: string;
+    receiver: {
+      id: string;
+      name: string;
+      email: string;
+      preference: {
+        id: string;
+        likesChocolate: string;
+        likesNoChocolate: string;
+        notes: string;
+        userId: string;
+      };
+    }
+  } | null;
 }
